@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GESTETOUANI | Gestoría Integral en España</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #0b1f3a;
+      --navy2:   #122848;
+      --gold:    #c9973a;
+      --gold2:   #e0b560;
+      --white:   #ffffff;
+      --off:     #f7f5f1;
+      --gray:    #6b7280;
+      --border:  rgba(201,151,58,.2);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Nunito Sans', sans-serif;
+      background: var(--white);
+      color: var(--navy);
+      overflow-x: hidden;
+    }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--off); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5rem;
+      height: 70px;
+      background: rgba(11,31,58,.96);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(201,151,58,.15);
+      animation: navIn .6s ease both;
+    }
+    @keyframes navIn { from{opacity:0;transform:translateY(-100%)} to{opacity:1;transform:translateY(0)} }
+
+    .brand {
+      display: flex; align-items: center; gap: .8rem;
+      text-decoration: none;
+    }
+    .brand-emblem {
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-weight: 700; color: var(--navy);
+      letter-spacing: -.02em; flex-shrink:0;
+    }
+    .brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700;
+      color: var(--white); letter-spacing: .06em;
+    }
+    .brand-name span { color: var(--gold); }
+
+    .nav-links { display: flex; align-items: center; gap: 2.2rem; }
+    .nav-links a {
+      text-decoration: none; color: rgba(255,255,255,.7);
+      font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+      transition: color .25s;
+    }
+    .nav-links a:hover { color: var(--gold2); }
+
+    .nav-btn {
+      background: var(--gold);
+      color: var(--navy) !important;
+      padding: .55rem 1.4rem;
+      border-radius: 3px;
+      font-weight: 700 !important;
+      transition: background .25s, transform .2s !important;
+    }
+    .nav-btn:hover { background: var(--gold2) !important; transform: translateY(-1px); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      background: var(--navy);
+      position: relative; overflow: hidden;
+      display: flex; align-items: center;
+      padding: 8rem 5rem 5rem;
+    }
+
+    /* Geometric pattern background */
+    .hero-geo {
+      position: absolute; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(201,151,58,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,151,58,.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-radial {
+      position: absolute; right: -10%; top: 50%; transform: translateY(-50%);
+      width: 700px; height: 700px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,151,58,.12) 0%, transparent 70%);
+      z-index: 0;
+    }
+    .hero-circle {
+      position: absolute; right: 8%; top: 50%; transform: translateY(-50%);
+      width: 420px; height: 420px; border-radius: 50%;
+      border: 1px solid rgba(201,151,58,.15);
+      z-index: 1;
+    }
+    .hero-circle::before {
+      content:''; position:absolute; inset: 2rem;
+      border-radius: 50%; border: 1px solid rgba(201,151,58,.1);
+    }
+    .hero-circle::after {
+      content:''; position:absolute; inset: 4rem;
+      border-radius: 50%; border: 1px solid rgba(201,151,58,.08);
+    }
+
+    .hero-content { position: relative; z-index: 2; max-width: 600px; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .7rem;
+      background: rgba(201,151,58,.12); border: 1px solid rgba(201,151,58,.3);
+      color: var(--gold2); padding: .4rem 1rem;
+      border-radius: 2px; font-size: .72rem; font-weight: 600;
+      letter-spacing: .12em; text-transform: uppercase;
+      margin-bottom: 2rem;
+      animation: fadeUp .8s ease .2s both;
+    }
+    .hero-badge-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--gold); animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.2rem);
+      font-weight: 700; line-height: 1.12;
+      color: var(--white); margin-bottom: 1.5rem;
+      animation: fadeUp .8s ease .35s both;
+    }
+    .hero h1 em { font-style: italic; color: var(--gold2); }
+
+    .hero-sub {
+      font-size: 1.05rem; color: rgba(255,255,255,.6);
+      line-height: 1.8; margin-bottom: 2.8rem;
+      animation: fadeUp .8s ease .5s both;
+    }
+
+    .hero-actions {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp .8s ease .65s both;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: var(--navy); padding: .9rem 2.2rem;
+      font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      border: none; border-radius: 3px; cursor: pointer; text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(201,151,58,.3);
+    }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,151,58,.4); }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,.25);
+      color: var(--white); padding: .9rem 2.2rem;
+      font-size: .82rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+      border-radius: 3px; cursor: pointer; text-decoration: none;
+      transition: border-color .25s, color .25s;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold2); }
+
+    /* Hero stats */
+    .hero-stats {
+      display: flex; gap: 3rem; margin-top: 4rem;
+      padding-top: 2.5rem; border-top: 1px solid rgba(255,255,255,.08);
+      animation: fadeUp .8s ease .8s both;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem; font-weight: 700; color: var(--gold2);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: .73rem; color: rgba(255,255,255,.45);
+      text-transform: uppercase; letter-spacing: .1em; margin-top: .3rem;
+    }
+
+    /* ─── STRIP ─── */
+    .strip {
+      background: linear-gradient(90deg, var(--gold), var(--gold2));
+      padding: 1rem 5rem;
+      display: flex; align-items: center; justify-content: space-around;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .strip-item {
+      display: flex; align-items: center; gap: .7rem;
+      color: var(--navy); font-size: .78rem; font-weight: 700;
+      letter-spacing: .08em; text-transform: uppercase;
+    }
+    .strip-item span { font-size: 1.1rem; }
+
+    /* ─── SECTIONS BASE ─── */
+    section { padding: 7rem 5rem; }
+    .section-label {
+      display: flex; align-items: center; gap: .8rem;
+      font-size: .68rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem;
+    }
+    .section-label::before { content:''; width:2rem; height:2px; background:var(--gold); }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 3vw, 2.8rem); font-weight: 700;
+      line-height: 1.2; color: var(--navy);
+    }
+    h2 em { font-style: italic; color: var(--gold); }
+
+    .sub-text {
+      color: var(--gray); font-size: .95rem; line-height: 1.8;
+      max-width: 520px; margin-top: 1rem;
+    }
+
+    /* ─── SERVICES ─── */
+    .services-sec { background: var(--off); }
+    .services-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 4rem; flex-wrap: wrap; gap: 2rem; }
+
+    .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+
+    .svc-card {
+      background: var(--white);
+      border: 1px solid rgba(0,0,0,.06);
+      border-radius: 6px;
+      padding: 2.2rem 1.8rem;
+      position: relative; overflow: hidden;
+      transition: transform .3s, box-shadow .3s, border-color .3s;
+      cursor: default;
+    }
+    .svc-card::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold2));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .4s ease;
+    }
+    .svc-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(11,31,58,.1); border-color: var(--border); }
+    .svc-card:hover::before { transform: scaleX(1); }
+
+    .svc-icon {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, rgba(201,151,58,.12), rgba(224,181,96,.08));
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; margin-bottom: 1.5rem;
+      border: 1px solid var(--border);
+    }
+    .svc-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; font-weight: 700;
+      color: var(--navy); margin-bottom: .7rem;
+    }
+    .svc-card p { font-size: .82rem; color: var(--gray); line-height: 1.7; }
+    .svc-more {
+      display: inline-flex; align-items: center; gap: .4rem;
+      margin-top: 1.2rem; font-size: .75rem; font-weight: 700;
+      letter-spacing: .08em; text-transform: uppercase;
+      color: var(--gold); text-decoration: none;
+      transition: gap .25s;
+    }
+    .svc-more:hover { gap: .7rem; }
+
+    /* extra services row */
+    .services-grid-2 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 1.5rem; }
+
+    /* ─── WHY US ─── */
+    .why-sec { background: var(--navy); position: relative; overflow: hidden; }
+    .why-sec::before {
+      content:''; position:absolute; right:-200px; top:-200px;
+      width:600px; height:600px; border-radius:50%;
+      background: radial-gradient(circle, rgba(201,151,58,.08), transparent 70%);
+    }
+    .why-layout { display: grid; grid-template-columns: 1fr 1.1fr; gap: 6rem; align-items: center; position:relative; z-index:1; }
+
+    .why-sec .section-label { color: var(--gold2); }
+    .why-sec .section-label::before { background: var(--gold2); }
+    .why-sec h2 { color: var(--white); }
+    .why-sec .sub-text { color: rgba(255,255,255,.5); }
+
+    .why-features { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.2rem; }
+    .why-feat {
+      display: flex; gap: 1.2rem; align-items: flex-start;
+      padding: 1.3rem 1.5rem;
+      border: 1px solid rgba(201,151,58,.12);
+      border-radius: 4px;
+      background: rgba(255,255,255,.03);
+      transition: background .3s, border-color .3s;
+    }
+    .why-feat:hover { background: rgba(201,151,58,.06); border-color: rgba(201,151,58,.3); }
+    .why-feat-icon {
+      width: 42px; height: 42px; flex-shrink:0;
+      background: rgba(201,151,58,.12); border-radius: 6px;
+      display:flex; align-items:center; justify-content:center;
+      font-size: 1.3rem;
+    }
+    .why-feat h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: .98rem; font-weight: 700;
+      color: var(--white); margin-bottom: .3rem;
+    }
+    .why-feat p { font-size: .8rem; color: rgba(255,255,255,.45); line-height: 1.6; }
+
+    /* why visual */
+    .why-visual { position: relative; }
+    .why-card-main {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(201,151,58,.2);
+      border-radius: 8px; padding: 2.5rem;
+    }
+    .why-card-main-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; color: var(--white); font-weight: 700;
+      margin-bottom: 2rem; display: flex; align-items: center; gap: .8rem;
+    }
+    .why-card-main-title::before {
+      content:''; width:10px; height:10px; border-radius:50%;
+      background: var(--gold); flex-shrink:0;
+    }
+    .lang-list { display: flex; flex-direction: column; gap: .8rem; }
+    .lang-item { display: flex; justify-content: space-between; align-items: center; }
+    .lang-label { font-size: .82rem; color: rgba(255,255,255,.6); }
+    .lang-bar-wrap { flex: 1; margin: 0 1rem; height: 4px; background: rgba(255,255,255,.08); border-radius: 2px; }
+    .lang-bar { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--gold), var(--gold2)); }
+    .lang-pct { font-size: .75rem; color: var(--gold2); font-weight: 700; }
+
+    .why-card-float {
+      position: absolute; bottom: -1.5rem; right: -1.5rem;
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      border-radius: 6px; padding: 1.5rem 2rem;
+      box-shadow: 0 12px 40px rgba(201,151,58,.35);
+    }
+    .why-card-float-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem; font-weight: 700; color: var(--navy); line-height: 1;
+    }
+    .why-card-float-label { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(11,31,58,.65); margin-top: .3rem; }
+
+    /* ─── PROCESS ─── */
+    .process-sec { background: var(--white); }
+    .process-head { text-align: center; margin-bottom: 4rem; }
+    .process-head .section-label { justify-content: center; }
+    .process-head h2 { margin: 0 auto; }
+
+    .process-steps {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      position: relative; gap: 0;
+    }
+    .process-steps::before {
+      content:''; position:absolute; top: 3.5rem; left: 12.5%; right: 12.5%;
+      height: 1px; background: linear-gradient(90deg, var(--gold), var(--gold2));
+      z-index: 0;
+    }
+    .proc-step { text-align: center; padding: 0 1.5rem; position: relative; }
+    .proc-num {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: var(--navy); font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.8rem; position: relative; z-index: 1;
+      box-shadow: 0 4px 20px rgba(201,151,58,.3);
+    }
+    .proc-step h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: .6rem;
+    }
+    .proc-step p { font-size: .8rem; color: var(--gray); line-height: 1.65; }
+
+    /* ─── TESTIMONIALS ─── */
+    .test-sec { background: var(--off); }
+    .test-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3.5rem; flex-wrap: wrap; gap: 2rem; }
+    .test-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+
+    .test-card {
+      background: var(--white); border-radius: 6px;
+      border: 1px solid rgba(0,0,0,.06);
+      padding: 2.2rem; position: relative;
+      transition: box-shadow .3s;
+    }
+    .test-card:hover { box-shadow: 0 12px 40px rgba(11,31,58,.08); }
+    .test-stars { color: var(--gold); font-size: .9rem; margin-bottom: 1rem; letter-spacing: .15em; }
+    .test-text { font-size: .88rem; color: var(--gray); line-height: 1.75; font-style: italic; margin-bottom: 1.8rem; }
+    .test-author { display: flex; align-items: center; gap: 1rem; }
+    .test-av {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy), var(--navy2));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; font-weight: 700; color: var(--gold);
+      flex-shrink:0;
+    }
+    .test-name { font-size: .88rem; font-weight: 700; color: var(--navy); }
+    .test-country { font-size: .75rem; color: var(--gray); margin-top: .15rem; }
+
+    /* ─── CONTACT ─── */
+    .contact-sec { background: var(--navy); position: relative; overflow: hidden; }
+    .contact-sec::before {
+      content:''; position:absolute; left:-200px; bottom:-200px;
+      width:500px; height:500px; border-radius:50%;
+      background: radial-gradient(circle, rgba(201,151,58,.07), transparent 70%);
+    }
+    .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; position:relative;z-index:1; }
+
+    .contact-sec .section-label { color: var(--gold2); }
+    .contact-sec .section-label::before { background: var(--gold2); }
+    .contact-sec h2 { color: var(--white); }
+    .contact-sec .sub-text { color: rgba(255,255,255,.5); }
+
+    .contact-details { margin-top: 2.5rem; display:flex; flex-direction:column; gap:1.2rem; }
+    .c-item {
+      display:flex; gap:1rem; align-items:flex-start;
+      padding:1.2rem 1.4rem;
+      border:1px solid rgba(201,151,58,.15); border-radius:4px;
+      background: rgba(255,255,255,.02);
+      transition: border-color .3s;
+    }
+    .c-item:hover { border-color: rgba(201,151,58,.4); }
+    .c-ico {
+      width:38px;height:38px; flex-shrink:0;
+      background:rgba(201,151,58,.12); border-radius:5px;
+      display:flex;align-items:center;justify-content:center;
+      font-size:1rem;
+    }
+    .c-label { font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:.3rem; }
+    .c-val { font-size:.9rem;font-weight:600;color:var(--white); }
+
+    /* form */
+    .contact-form { display:flex;flex-direction:column;gap:1rem; }
+    .form-row { display:grid;grid-template-columns:1fr 1fr;gap:1rem; }
+    .fg { display:flex;flex-direction:column;gap:.4rem; }
+    .fg label { font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.4); }
+    .fg input,.fg select,.fg textarea {
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(201,151,58,.2);
+      border-radius:3px;
+      padding:.8rem 1rem;
+      font-family:'Nunito Sans',sans-serif;
+      font-size:.88rem;color:var(--white);
+      outline:none; transition:border-color .3s;
+      appearance:none;
+    }
+    .fg input::placeholder,.fg textarea::placeholder { color:rgba(255,255,255,.25); }
+    .fg input:focus,.fg select:focus,.fg textarea:focus { border-color:var(--gold); }
+    .fg select option { background:var(--navy2);color:var(--white); }
+    .fg textarea { resize:vertical;min-height:110px; }
+
+    .form-check { display:flex;align-items:center;gap:.7rem; }
+    .form-check input[type=checkbox] { accent-color:var(--gold);width:15px;height:15px; }
+    .form-check label { font-size:.75rem;color:rgba(255,255,255,.4);line-height:1.5; }
+    .form-check a { color:var(--gold2);text-decoration:underline; }
+
+    .btn-submit {
+      background:linear-gradient(135deg,var(--gold),var(--gold2));
+      color:var(--navy); border:none;
+      padding:.95rem 2.5rem; border-radius:3px;
+      font-family:'Nunito Sans',sans-serif;
+      font-size:.82rem;font-weight:700;
+      letter-spacing:.1em;text-transform:uppercase;
+      cursor:pointer; align-self:flex-start;
+      transition:transform .2s,box-shadow .2s;
+      box-shadow:0 4px 20px rgba(201,151,58,.3);
+    }
+    .btn-submit:hover { transform:translateY(-2px);box-shadow:0 8px 30px rgba(201,151,58,.45); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #071629;
+      padding: 3rem 5rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1.5rem;
+      border-top: 1px solid rgba(201,151,58,.1);
+    }
+    .foot-copy { font-size: .75rem; color: rgba(255,255,255,.25); }
+    .foot-links { display: flex; gap: 2rem; }
+    .foot-links a { font-size: .72rem; color: rgba(255,255,255,.3); text-decoration: none; letter-spacing: .06em; transition: color .25s; }
+    .foot-links a:hover { color: var(--gold2); }
+    .foot-tagline { font-size: .72rem; color: rgba(201,151,58,.5); font-style: italic; }
+
+    /* ─── RESPONSIVE ─── */
+    @media(max-width:1024px) {
+      .services-grid,.services-grid-2 { grid-template-columns:repeat(2,1fr); }
+      .process-steps { grid-template-columns:repeat(2,1fr); }
+      .process-steps::before { display:none; }
+    }
+    @media(max-width:768px) {
+      nav { padding:0 1.5rem; }
+      .nav-links { display:none; }
+      section,.hero { padding:5rem 1.5rem 4rem; }
+      .strip { padding:1rem 1.5rem; flex-direction:column; align-items:flex-start; }
+      .hero h1 { font-size:2.4rem; }
+      .hero-stats { gap:2rem; }
+      .services-grid,.services-grid-2 { grid-template-columns:1fr; }
+      .why-layout,.contact-layout { grid-template-columns:1fr; gap:3rem; }
+      .why-card-float { position:static; margin-top:1.5rem; }
+      .process-steps { grid-template-columns:1fr; }
+      .test-grid { grid-template-columns:1fr; }
+      footer { flex-direction:column; text-align:center; padding:2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="brand">
+    <div class="brand-emblem">G</div>
+    <div class="brand-name">GESTE<span>TOUANI</span></div>
+  </a>
+  <div class="nav-links">
+    <a href="#servicios">Servicios</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#proceso">Proceso</a>
+    <a href="#opiniones">Clientes</a>
+    <a href="#contacto" class="nav-btn">Consulta Gratuita</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-geo"></div>
+  <div class="hero-radial"></div>
+  <div class="hero-circle"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      Gestoría integral en España
+    </div>
+
+    <h1>Expertos en trámites.<br><em>Comprometidos</em><br>con tu futuro.</h1>
+
+    <p class="hero-sub">
+      En GESTETOUANI gestionamos todos tus trámites de extranjería, laboral, fiscal y contable en España. Asesoramiento personalizado, eficiente y en tu idioma.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#contacto" class="btn-gold">Consulta gratuita</a>
+      <a href="#servicios" class="btn-outline">Ver servicios</a>
+    </div>
+
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">+5.000</div>
+        <div class="stat-label">Expedientes resueltos</div>
+      </div>
+      <div>
+        <div class="stat-num">98%</div>
+        <div class="stat-label">Tasa de éxito</div>
+      </div>
+      <div>
+        <div class="stat-num">+15</div>
+        <div class="stat-label">Años de experiencia</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-item"><span>⚖️</span> Gestores Colegiados</div>
+  <div class="strip-item"><span>🌍</span> Atendemos +20 nacionalidades</div>
+  <div class="strip-item"><span>💬</span> Español · Árabe · Francés · Inglés</div>
+  <div class="strip-item"><span>⚡</span> Respuesta en 24 horas</div>
+  <div class="strip-item"><span>📋</span> Primera consulta gratuita</div>
+</div>
+
+<!-- SERVICES -->
+<section class="services-sec" id="servicios">
+  <div class="services-head">
+    <div>
+      <div class="section-label">Nuestros servicios</div>
+      <h2>Todo lo que necesitas,<br><em>en un solo lugar</em></h2>
+    </div>
+    <p class="sub-text">Desde la regularización de tu situación hasta la gestión fiscal de tu empresa, GESTETOUANI cubre cada área de forma integral.</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="svc-card">
+      <div class="svc-icon">🪪</div>
+      <h3>NIE y Residencia</h3>
+      <p>Tramitamos NIE, TIE y tarjetas de residencia temporal y permanente. Renovaciones puntuales para evitar sanciones.</p>
+      <a href="#contacto" class="svc-more">Saber más →</a>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">💼</div>
+      <h3>Permisos de Trabajo</h3>
+      <p>Autorizaciones para trabajar por cuenta propia o ajena, modificaciones, renovaciones y visados de emprendedor.</p>
+      <a href="#contacto" class="svc-more">Saber más →</a>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">👨‍👩‍👧</div>
+      <h3>Reagrupación Familiar</h3>
+      <p>Reunificación con cónyuge, hijos y familiares. Gestionamos toda la documentación en origen y en España.</p>
+      <a href="#contacto" class="svc-more">Saber más →</a>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">⭐</div>
+      <h3>Nacionalidad Española</h3>
+      <p>Adquisición por residencia, opción o carta de naturaleza. Seguimiento completo del expediente hasta resolución.</p>
+      <a href="#contacto" class="svc-more">Saber más →</a>
+    </div>
+  </div>
+
+  <div class="services-grid-2">
+    <div class="svc-card">
+      <div class="svc-icon">🛡️</div>
+      <h3>Arraigo y Regularización</h3>
+      <p>Regularización por arraigo social, laboral o familiar. Analizamos cada caso de forma personalizada.</p>
+      <a href="#contacto" class="svc-more">Saber más →</a>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">📊</div>
+      <h3>Asesoría Fiscal</h3>
+      <p>Declaraciones de IRPF, IVA, impuesto de sociedades y gestión fiscal para autónomos y empresas.</p>
+      <a href="#contacto" class="svc-more">Saber más →</a>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">🏢</div>
+      <h3>Asesoría Laboral</h3>
+      <p>Altas y bajas en la Seguridad Social, contratos, nóminas, despidos y gestión de ERTE.</p>
+      <a href="#contacto" class="svc-more">Saber más →</a>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">📁</div>
+      <h3>Constitución de Empresas</h3>
+      <p>Apertura de SL, autónomos y otros regímenes. Trámites en el Registro Mercantil y organismos públicos.</p>
+      <a href="#contacto" class="svc-more">Saber más →</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-sec" id="nosotros">
+  <div class="why-layout">
+    <div>
+      <div class="section-label">¿Por qué elegirnos?</div>
+      <h2 style="color:var(--white)">La diferencia<br><em>GESTETOUANI</em></h2>
+      <p class="sub-text">Somos una gestoría con raíces en la comunidad migrante. Entendemos tu situación porque hemos acompañado a miles de familias como la tuya.</p>
+
+      <div class="why-features">
+        <div class="why-feat">
+          <div class="why-feat-icon">🎯</div>
+          <div>
+            <h4>Atención personalizada</h4>
+            <p>Un gestor dedicado que conoce tu expediente de principio a fin, sin que tengas que repetirte.</p>
+          </div>
+        </div>
+        <div class="why-feat">
+          <div class="why-feat-icon">🌐</div>
+          <div>
+            <h4>Multilingüe</h4>
+            <p>Atendemos en español, árabe, francés e inglés para que no haya barreras en tu trámite.</p>
+          </div>
+        </div>
+        <div class="why-feat">
+          <div class="why-feat-icon">📱</div>
+          <div>
+            <h4>Seguimiento en tiempo real</h4>
+            <p>Te mantenemos informado del estado de tu expediente por WhatsApp, email o teléfono.</p>
+          </div>
+        </div>
+        <div class="why-feat">
+          <div class="why-feat-icon">💰</div>
+          <div>
+            <h4>Precios transparentes</h4>
+            <p>Sin sorpresas. Conoces el coste total desde el primer momento, sin letra pequeña.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="why-visual">
+      <div class="why-card-main">
+        <div class="why-card-main-title">Idiomas de atención</div>
+        <div class="lang-list">
+          <div class="lang-item">
+            <span class="lang-label">🇪🇸 Español</span>
+            <div class="lang-bar-wrap"><div class="lang-bar" style="width:100%"></div></div>
+            <span class="lang-pct">Nativo</span>
+          </div>
+          <div class="lang-item">
+            <span class="lang-label">🇲🇦 Árabe</span>
+            <div class="lang-bar-wrap"><div class="lang-bar" style="width:95%"></div></div>
+            <span class="lang-pct">Nativo</span>
+          </div>
+          <div class="lang-item">
+            <span class="lang-label">🇫🇷 Francés</span>
+            <div class="lang-bar-wrap"><div class="lang-bar" style="width:85%"></div></div>
+            <span class="lang-pct">Avanzado</span>
+          </div>
+          <div class="lang-item">
+            <span class="lang-label">🇬🇧 Inglés</span>
+            <div class="lang-bar-wrap"><div class="lang-bar" style="width:75%"></div></div>
+            <span class="lang-pct">Fluido</span>
+          </div>
+        </div>
+      </div>
+      <div class="why-card-float">
+        <div class="why-card-float-num">98%</div>
+        <div class="why-card-float-label">Resoluciones favorables</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-sec" id="proceso">
+  <div class="process-head">
+    <div class="section-label">Cómo trabajamos</div>
+    <h2>Tu trámite, paso a <em>paso</em></h2>
+    <p class="sub-text" style="margin:1rem auto 0; text-align:center;">Un proceso claro, sin sorpresas y con comunicación constante en cada etapa.</p>
+  </div>
+
+  <div class="process-steps">
+    <div class="proc-step">
+      <div class="proc-num">1</div>
+      <h4>Consulta gratuita</h4>
+      <p>Analizamos tu situación actual, tus opciones y el trámite más adecuado. Sin compromiso.</p>
+    </div>
+    <div class="proc-step">
+      <div class="proc-num">2</div>
+      <h4>Documentación</h4>
+      <p>Te facilitamos una lista exacta de documentos. Los verificamos, traducimos y apostillamos si es necesario.</p>
+    </div>
+    <div class="proc-step">
+      <div class="proc-num">3</div>
+      <h4>Presentación</h4>
+      <p>Presentamos el expediente ante el organismo competente con todos los requisitos cubiertos.</p>
+    </div>
+    <div class="proc-step">
+      <div class="proc-num">4</div>
+      <h4>Resolución y entrega</h4>
+      <p>Monitorizamos el estado y te informamos hasta recibir la resolución definitiva favorable.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="test-sec" id="opiniones">
+  <div class="test-head">
+    <div>
+      <div class="section-label">Lo que dicen nuestros clientes</div>
+      <h2>Familias que <em>confiaron</em> en nosotros</h2>
+    </div>
+    <a href="#contacto" class="btn-gold" style="font-size:.78rem;">Únete a ellos →</a>
+  </div>
+
+  <div class="test-grid">
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">"Llegué a España sin saber por dónde empezar. El equipo de GESTETOUANI me explicó todo con paciencia y en árabe. En 3 meses tenía mi residencia. Eternamente agradecido."</p>
+      <div class="test-author">
+        <div class="test-av">K</div>
+        <div>
+          <div class="test-name">Khalid Amine</div>
+          <div class="test-country">🇲🇦 Marruecos · Residencia temporal</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">"Me ayudaron con la reagrupación familiar de mis hijos. Un proceso que pensé que sería imposible lo resolvieron en tiempo récord. Profesionales y muy humanos."</p>
+      <div class="test-author">
+        <div class="test-av">F</div>
+        <div>
+          <div class="test-name">Fatima El Ouahabi</div>
+          <div class="test-country">🇩🇿 Argelia · Reagrupación familiar</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">"Contraté sus servicios para todo: residencia, fiscal y laboral. Una gestoría todo en uno. El ahorro de tiempo y el trato personalizado no tiene precio."</p>
+      <div class="test-author">
+        <div class="test-av">R</div>
+        <div>
+          <div class="test-name">Rachid Bensouda</div>
+          <div class="test-country">🇲🇦 Marruecos · Gestión integral</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-sec" id="contacto">
+  <div class="contact-layout">
+    <div>
+      <div class="section-label">Contacta con nosotros</div>
+      <h2 style="color:var(--white)">Tu primera consulta<br><em>es gratuita</em></h2>
+      <p class="sub-text">Cuéntanos tu situación y te diremos exactamente cómo podemos ayudarte. Sin rodeos, sin costes ocultos.</p>
+
+      <div class="contact-details">
+        <div class="c-item">
+          <div class="c-ico">📍</div>
+          <div>
+            <div class="c-label">Dirección</div>
+            <div class="c-val">Calle de Ejemplo 12, 1ºB · Madrid</div>
+          </div>
+        </div>
+        <div class="c-item">
+          <div class="c-ico">📞</div>
+          <div>
+            <div class="c-label">Teléfono / WhatsApp</div>
+            <div class="c-val">+34 600 000 000</div>
+          </div>
+        </div>
+        <div class="c-item">
+          <div class="c-ico">✉️</div>
+          <div>
+            <div class="c-label">Email</div>
+            <div class="c-val">info@gestetouani.es</div>
+          </div>
+        </div>
+        <div class="c-item">
+          <div class="c-ico">🕐</div>
+          <div>
+            <div class="c-label">Horario de atención</div>
+            <div class="c-val">Lun – Vie: 9:00 – 19:00 · Sáb: 10:00 – 14:00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="fg">
+          <label>Nombre completo</label>
+          <input type="text" placeholder="Tu nombre"/>
+        </div>
+        <div class="fg">
+          <label>Teléfono / WhatsApp</label>
+          <input type="tel" placeholder="+34 6XX XXX XXX"/>
+        </div>
+      </div>
+      <div class="fg">
+        <label>Email</label>
+        <input type="email" placeholder="tu@email.com"/>
+      </div>
+      <div class="fg">
+        <label>Nacionalidad</label>
+        <input type="text" placeholder="Tu país de origen"/>
+      </div>
+      <div class="fg">
+        <label>Servicio que necesitas</label>
+        <select>
+          <option value="">Selecciona un trámite…</option>
+          <optgroup label="Extranjería">
+            <option>NIE / Tarjeta de residencia</option>
+            <option>Permiso de trabajo</option>
+            <option>Reagrupación familiar</option>
+            <option>Nacionalidad española</option>
+            <option>Arraigo / Regularización</option>
+          </optgroup>
+          <optgroup label="Fiscal y Laboral">
+            <option>Asesoría fiscal (IRPF, IVA…)</option>
+            <option>Asesoría laboral</option>
+            <option>Constitución de empresa</option>
+          </optgroup>
+          <option>Otros / No sé cuál necesito</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Cuéntanos tu situación</label>
+        <textarea placeholder="Describe brevemente tu caso. No te preocupes si no sabes exactamente qué trámite necesitas, te ayudamos a identificarlo."></textarea>
+      </div>
+      <div class="form-check">
+        <input type="checkbox" id="privacidad"/>
+        <label for="privacidad">Acepto la <a href="#">Política de Privacidad</a> y el tratamiento de mis datos para recibir asesoramiento.</label>
+      </div>
+      <button class="btn-submit" onclick="this.textContent='✓ Enviado — te contactamos pronto';this.style.background='linear-gradient(135deg,#3a8a4a,#50b068)';setTimeout(()=>{this.textContent='Enviar consulta →';this.style.background=''},4000)">
+        Enviar consulta →
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="brand" style="text-decoration:none;">
+    <div class="brand-emblem">G</div>
+    <div class="brand-name" style="font-size:1.1rem;">GESTE<span>TOUANI</span></div>
+  </a>
+  <span class="foot-tagline">Tu gestoría de confianza en España</span>
+  <div class="foot-links">
+    <a href="#">Aviso Legal</a>
+    <a href="#">Privacidad</a>
+    <a href="#">Cookies</a>
+  </div>
+  <span class="foot-copy">© 2026 GESTETOUANI · Todos los derechos reservados</span>
+</footer>
+
+<script>
+  // Nav active link on scroll
+  const secs = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('nav a[href^="#"]');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    secs.forEach(s => { if(window.scrollY >= s.offsetTop - 100) cur = s.id; });
+    links.forEach(a => { a.style.color = a.getAttribute('href') === '#'+cur ? 'var(--gold2)' : ''; });
+  });
+
+  // Animate cards on scroll
+  const cards = document.querySelectorAll('.svc-card, .test-card, .why-feat, .proc-step');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if(e.isIntersecting) {
+        e.target.style.animation = `fadeUp .6s ease ${i*0.07}s both`;
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  cards.forEach(c => { c.style.opacity = '0'; obs.observe(c); });
+</script>
+</body>
+</html>
